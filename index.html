@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Poppins:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #fff0f5, #fce4ec, #f8bbd0);
+  font-family: 'Poppins', sans-serif;
+  color: #713b50;
+  overflow-x: hidden;
+}
+
+.page {
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+  animation: fadeIn 1s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1rem;
+  line-height: 1.9;
+  max-width: 650px;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+}
+
+.main-btn {
+  background: #c75b83;
+  color: white;
+  padding: 13px 32px;
+  border-radius: 30px;
+  font-size: 1rem;
+  margin: 10px;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px #c75b8340;
+}
+
+.main-btn:hover {
+  background: #a94069;
+  transform: translateY(-3px);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.small-text {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.gift-card {
+  max-width: 650px;
+  background: #ffffffa8;
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #a64d6b20;
+  line-height: 2;
+}
+
+.gift-card h1 {
+  color: #a94069;
+}
+
+.heart-instruction {
+  margin-top: 35px;
+  font-size: 0.95rem;
+}
+
+.big-heart {
+  background: transparent;
+  font-size: clamp(5rem, 18vw, 8rem);
+  border: none;
+  cursor: pointer;
+  filter: drop-shadow(0 0 12px #ff8eb8)
+          drop-shadow(0 0 30px #ff4f9a);
+  animation: heartGlow 1.5s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px #ff8eb8)
+            drop-shadow(0 0 20px #ff4f9a);
+  }
+  50% {
+    transform: scale(1.16);
+    filter: drop-shadow(0 0 25px #ff4f9a)
+            drop-shadow(0 0 40px #ff8eb8);
+  }
+}
+
+.big-heart:hover {
+  transform: scale(1.25);
+}
+
+.letter-container {
+  width: 100%;
+  max-width: 780px;
+  background: #fffafc;
+  padding: clamp(25px, 5vw, 55px);
+  border-radius: 22px;
+  text-align: left;
+  box-shadow: 0 10px 35px #a64d6b20;
+}
+
+.letter-container h1 {
+  text-align: center;
+  color: #a94069;
+  font-size: 2rem;
+}
+
+.letter-container p {
+  max-width: none;
+  font-size: 0.96rem;
+  line-height: 2;
+  margin-bottom: 22px;
+}
+
+.signature {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  color: #a94069;
+  margin-top: 30px;
+}
+
+.back-btn {
+  margin-top: 25px;
+}
+
+footer {
+  margin-top: 25px;
+  font-size: 0.8rem;
+  opacity: 0.65;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media(max-width: 600px) {
+  .letter-container {
+    padding: 25px 20px;
+  }
+
+  .letter-container p {
+    font-size: 0.93rem;
+    line-height: 1.9;
+  }
+
+  .gift-card {
+    padding: 28px 20px;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1: WELCOME -->
+
+<section id="welcomePage" class="page active">
+
+  <h1>Hiii, you! ♡</h1>
+
+  <p>
+    I made something special for you...
+    <br>
+    A little surprise to begin your New Year.
+  </p>
+
+  <button class="main-btn" onclick="showPage('questionPage')">
+    Open your surprise ♡
+  </button>
+
+  <footer>Made with a little extra love ✨</footer>
+
+</section>
+
+
+<!-- PAGE 2: YES / NO -->
+
+<section id="questionPage" class="page">
+
+  <h1>One little question...</h1>
+
+  <p>
+    Are you ready for your New Year surprise?
+  </p>
+
+  <div class="buttons">
+
+    <button class="main-btn" onclick="showPage('giftPage')">
+      Yesss! ♡
+    </button>
+
+    <button class="main-btn" onclick="noClick()">
+      No 🙃
+    </button>
+
+  </div>
+
+  <p id="noMessage" class="small-text"></p>
+
+</section>
+
+
+<!-- PAGE 3: GIFT NOTE -->
+
+<section id="giftPage" class="page">
+
+  <div class="gift-card">
+
+    <h1>Hello, Mr. Grown Man!</h1>
+
+    <p>
+      Hope you like this little surprise!
+    </p>
+
+    <p>
+      Well, I couldn't exactly get you a PS5 or stock you up with your favourite gym supplements (not yet, at least 😂), so I decided to create something of my own.
+    </p>
+
+    <p>
+      I can't promise when, but those gifts are definitely on my future to-do list. Until then, I hope you'll accept this little creation of mine as a small gift.
+    </p>
+
+  </div>
+
+  <p class="heart-instruction">
+    There's something waiting for you below... ♡
+  </p>
+
+  <button
+    class="big-heart"
+    onclick="showPage('letterPage')"
+    aria-label="Open your letter">
+    💖
+  </button>
+
+  <p class="small-text">Tap the shining heart</p>
+
+</section>
+
+
+<!-- PAGE 4: COMPLETE LETTER -->
+
+<section id="letterPage" class="page">
+
+  <div class="letter-container">
+
+    <h1>A letter for you ♡</h1>
+
+    <p>
+      Hiii, crusheyy! ♡
+    </p>
+
+    <p>
+      Hope you're doing good, as always. Happyyy New Year!
+    </p>
+
+    <p>
+      I hope this new year brings you lots of opportunities to grow and gives you all the happiness you deserve. Well, a handsome guy like you should enjoy life instead of constantly worrying about whether he deserves good things. Man, you deserve all the happiness and love in this world, and I hope you never forget that.
+    </p>
+
+    <p>
+      As your motivator, it's my duty to keep you motivated. As you already know, I had a crush on you, and you noticed my feelings. You might be thinking, "Damn, she's crazy!" Well, a little bit. [Hehe]
+    </p>
+
+    <p>
+      I never thought my delusion would actually become reality, and I hope all my other delusions come true too. It's in your hands, btw.
+    </p>
+
+    <p>
+      In the beginning, I thought it was just a small crush, but honestly, I can't ignore the feeling I get whenever I see you. I feel peaceful and happy, and somehow, I get to be my real self when I'm with you. Thank you for healing a part of me that you didn't even break.
+    </p>
+
+    <p>
+      How can I not fall for a man like you? Just look at you! Responsible, disciplined, soft-hearted (at least with me), calm, and not to forget, handsome, cute, etc., etc. Don't underestimate yourself, man!
+    </p>
+
+    <p>
+      I can do so much for a man like you. You might think you don't deserve my love, but how dare you even say that?! I've always had so much love within me, and the love I couldn't continue expressing to my dad is something I wish to share with you too.
+    </p>
+
+    <p>
+      I may not be your first love, but I'd love to be your forever. I want you to be a part of my family — I mean, OUR family. Let me also take care of your family, be included in all those family gatherings, and become a part of your cousin gang.
+    </p>
+
+    <p>
+      As this year begins, I just want to remind you that you deserve all the happiness and love in this world. And I promise you'll always have someone who genuinely cares about you.
+    </p>
+
+    <p>
+      Stay healthy, and don't forget to love me, man. It's your responsibility now! [Heheee]
+    </p>
+
+    <!-- ADDED CONTENT 1 -->
+
+    <p>
+      Well, you might find this letter a little cringe while reading it, but I'm just expressing what I genuinely feel. And you might wonder, "Why did she even fall for me?" Honestly, I've never really been someone who is into all these love-and-couple things. I have my own trust issues, and I don't usually share everything with people, not even with my family or friends. But somehow, with you, I feel safe. At the same time, there's also this little fear of losing you.
+    </p>
+
+    <!-- ADDED CONTENT 2 -->
+
+    <p>
+      The reason I like you is exactly what I mentioned earlier. With you, I get to experience that old sense of peace I thought I'd lost. To be honest, I miss my old self, and somehow, being around you makes me feel a little closer to that person again. Even a small conversation with you can make me feel happy and peaceful, and I hope you understand how much that means to me.
+    </p>
+
+    <!-- ADDED CONTENT 3 -->
+
+    <p>
+      And even if the things I've imagined don't work out the way I hope they will, I just hope we'll remain friends for a lifetime. I don't want to lose the bond we've built just because our feelings might be different. I'll try to let go of my feelings if things don't work out, but I genuinely hope our bond lasts forever, even as good friends.
+    </p>
+
+    <!-- ADDED CONTENT 4 -->
+
+    <p>
+      Just remember that you can always count on me, whether you're feeling low or having one of those days when you feel like nobody is there for you. No matter what life throws at you, I'll always be there to listen, support you, or simply keep you company whenever you need someone. I've got you! :)
+    </p>
+
+    <p>
+      I'll continue to annoy and torture you, and I know you can handle me. You might get tired of me sometimes, but I can give you space when you're exhausted and entertain you when you're bored. [Hehe, you can't escape this, babyyy!]
+    </p>
+
+    <p>
+      Well, if you're tired of reading this, don't worry. You've finally reached the end of this letter!
+    </p>
+
+    <p>
+      Before ending, there's just one more thing I'd like to say. I promise to always stand by your side. And I'm sorry if I've ever made you feel pressured to be with me. I just like you... no, I LOVE YOU. Forever, to the moon and back.
+    </p>
+
+    <p>
+      And my only wish is that you say those three words back to me someday, man. Just for my satisfaction. [Hehe]
+    </p>
+
+    <p>
+      Okay, end of this letter!
+    </p>
+
+    <p>
+      Have a wonderful New Year ahead, my love. Take careee! ♡
+    </p>
+
+    <div class="signature">
+      Forever, to the moon and back. ♡
+    </div>
+
+  </div>
+
+  <button class="main-btn back-btn" onclick="showPage('giftPage')">
+    Go back ♡
+  </button>
+
+</section>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function showPage(pageId) {
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+
+}
+
+function noClick() {
+
+  document.getElementById('noMessage').textContent =
+    "You can't say no, darling. 😂";
+
+}
+
+</script>
+
+</body>
+</html>
